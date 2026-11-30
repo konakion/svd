@@ -1486,6 +1486,13 @@ table.ukm td{text-align:center;font-family:var(--mono);font-size:20px;padding:12
 #s-check .opt{font-size:30px;margin:0 0 12px;padding-top:14px;padding-bottom:14px}
 #s-check .opt .fb{font-size:25px;margin-top:4px}
 #s-check .opt::before{top:50%;transform:translateY(-50%);width:54px;height:54px;font-size:27px;line-height:1}#s-check .opt{min-height:84px;display:flex;flex-direction:column;justify-content:center}
+/* ===================== V17 · robustes Bühnenlayout ===================== */
+/* Die Bühne hängt nicht mehr vom Grid-Layout des Fensters ab: feste Größe, absolut zentriert. */
+#deck{display:block}
+#stage{position:absolute;left:50%;top:50%;width:1920px;height:1080px;min-width:1920px;min-height:1080px;max-width:none;max-height:none;margin:-540px 0 0 -960px;box-sizing:border-box;transform-origin:center center}
+/* Jede Folie hat selbst exakt 1920 × 1080, unabhängig von der berechneten Größe des Containers. */
+#stage>.slide{inset:auto;top:0;left:0;right:auto;bottom:auto;width:1920px;height:1080px;min-height:1080px;max-height:1080px;box-sizing:border-box}
+
 
 </style>
 </head>
@@ -3417,7 +3424,7 @@ addEventListener('afterprint',()=>opened.forEach(d=>d.open=false));
    DECK ENGINE (presentation) + animation players in the study book
    ===================================================================== */
 const stage=$('#stage'),SL=$$('#stage .slide'),PL={};const D={i:0,s:0};
-function fitStage(){const d=$('#deck');const W=d.clientWidth||innerWidth,Hh=d.clientHeight||innerHeight;const s=Math.min(W/1920,Hh/1080);stage.style.transform=`scale(${s})`;}
+function fitStage(){const d=$('#deck');const W=d.clientWidth||innerWidth,Hh=d.clientHeight||innerHeight;const s=Math.min(W/1920,Hh/1080);stage.style.width='1920px';stage.style.height='1080px';stage.style.transform=`scale(${s})`;}
 /* bottom progress bar as in Lecture 5: one segment per part */
 const dprog=$('#prog');PARTS.forEach(p=>{const sp=H('span',p.k==='B'?'brk':'','<i></i>',dprog);sp.style.flex=p.min;sp.title=p.name+' · '+p.min+' min';sp.onclick=()=>{if(mode==='present')deckGo(SL.findIndex(s=>s.dataset.part===p.k),0);else bookGo(scenes.findIndex(s=>s.dataset.part===p.k));};});
 function deckChrome(){const sl=SL[D.i],p=PARTS.find(x=>x.k===sl.dataset.part),pi=PARTS.indexOf(p);
